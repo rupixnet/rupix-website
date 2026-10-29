@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to mainnet — Rupix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0813;--bg-card:#151022;--text:#ecebf4;--muted:#a89fbd;--violet:#b794f6;--gold:#e8c766;--green:#7dd88f;--line:#2a2138}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+  a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+  .top{margin-bottom:32px} .top a{color:var(--muted);font-size:14px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:38px;color:var(--gold);margin:8px 0 6px;line-height:1.15}
+  .sub{color:var(--muted);font-size:17px;margin-bottom:22px}
+  .note{background:var(--bg-card);border-left:3px solid var(--violet);padding:14px 18px;border-radius:8px;margin:22px 0;font-size:15px}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--violet);margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+  .resumen div{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .resumen b{display:block;font-size:2rem;font-family:'Space Grotesk',sans-serif;line-height:1}
+  .resumen span{color:var(--muted);font-size:.85rem}
+  .crit{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .crit.hecho{border-left:4px solid var(--green)} .crit.curso{border-left:4px solid var(--gold)} .crit.falta{border-left:4px solid #6b5f85}
+  .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .id{font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:.85rem}
+  .tit{font-weight:600;flex:1}
+  .est{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .crit.hecho .est{color:var(--green)} .crit.curso .est{color:var(--gold)}
+  .como,.hoy{font-size:14.5px;margin-top:6px;color:var(--text)} .como b,.hoy b{color:var(--muted);font-weight:500}
+  .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+  .foot .lema{color:var(--violet);font-style:italic;margin:8px 0}
+  @media(max-width:600px){.resumen{grid-template-columns:1fr 1fr 1fr;gap:8px} .resumen b{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">← Back to rupix.network</a> &nbsp;·&nbsp; <a href="/camino.html">Español</a></div>
+  <h1>Road to mainnet</h1>
+  <div class="sub">Mainnet has no date; it has criteria. This page says what they are, how a stranger verifies them, and where each one really stands. It is updated with every step.</div>
+  <div class="resumen">
+    <div><b style="color:var(--green)">3</b><span>met</span></div>
+    <div><b style="color:var(--gold)">6</b><span>in progress</span></div>
+    <div><b style="color:#9a8fb8">8</b><span>missing</span></div>
+  </div>
+  <div class="note">The rule: from the day everything is met there will be <b>two months of public notice</b> before block 1. We would rather launch late and right than early and compromised. The full document, with every criterion and its verification, is <a href="https://github.com/rupixnet/rupixd/blob/main/MAINNET.md">MAINNET.md</a>.</div>
+
+  <h2>Code</h2>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">C1</span><span class="tit">Complete specification</span><span class="est">met</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Every consensus rule in ESPECIFICACION.en.md with the attack it stops and the test that proves it; the list of gaps, empty.</div>
+        <div class="hoy"><b>Today:</b> 8 of 8 gaps closed. Fuzzing (#6) has its targets and corpus in the repo.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C2</span><span class="tit">Fuzzing ≥ 24 h per target without failure</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Seven targets with Go&#x27;s native fuzzer; hours recorded in ESPECIFICACION.en.md §6.</div>
+        <div class="hoy"><b>Today:</b> Between 10 and 16 h per target as of Oct 22, 0 failures; night #9 (12 h × 7) was running on Oct 25. Two inherited kaspad findings, fixed and reported.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C3</span><span class="tit">CI green for 4 weeks</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> The repo&#x27;s Actions tab, no silenced exceptions, for the 4 weeks before the green light.</div>
+        <div class="hoy"><b>Today:</b> Green since Sep 30. The clock counts from the last consensus change and resets if there is another.</div>
+      </div>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">C4</span><span class="tit">Reproducible binaries</span><span class="est">met</span></div>
+        <div class="como"><b>How anyone verifies it:</b> 4 of 4 SHA256 equal between CI and your own build, against a declared system (Ubuntu 24.04 + Go 1.26.6 + gcc 13).</div>
+        <div class="hoy"><b>Today:</b> v0.6.9: 4/4 EQUAL. v0.6.7 and v0.6.8 failed and are marked “do not use”; the cause is in the CHANGELOG. Pending: digest-pinned container.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C5</span><span class="tit">6 weeks without consensus changes</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> CHANGELOG.md with no entry marked “consensus change” in that period.</div>
+        <div class="hoy"><b>Today:</b> Last consensus change: v0.6.2 (Sep 30). Any consensus fix resets this clock and C3&#x27;s.</div>
+      </div>
+  <h2>Review</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">R1</span><span class="tit">Named reviewer</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> A person with a public identity who has read the specification, built, run the suite and published their review under their name.</div>
+        <div class="hoy"><b>Today:</b> The current reviewer is anonymous: their work counts (two rounds applied), their signature is not enough. They were asked to accept their name or a signed pseudonym.</div>
+      </div>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">R2</span><span class="tit">Private vulnerability reporting</span><span class="est">met</span></div>
+        <div class="como"><b>How anyone verifies it:</b> The repo&#x27;s Security tab active and SECURITY.md with response times.</div>
+        <div class="hoy"><b>Today:</b> Met on Oct 7, 2026.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">R3</span><span class="tit">Public “break it” period (4 weeks)</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> An open public invitation to attack the testnet, with the reports received and their answers published.</div>
+        <div class="hoy"><b>Today:</b> Not started: it begins once there is a seed 2 and several lights on the map.</div>
+      </div>
+  <h2>Network</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N1</span><span class="tit">3 independent seeds</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Different operator and different provider, in the code&#x27;s seed list.</div>
+        <div class="hoy"><b>Today:</b> 1 seed (Nuremberg, Hetzner). The 2nd was postponed on Oct 28 for cost; the 3rd must be another operator&#x27;s, in the Americas.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N2</span><span class="tit">≥ 10 external nodes, ≥ 5 operators, 4 weeks</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Peer count from the seeds, published weekly in LOGROS.md.</div>
+        <div class="hoy"><b>Today:</b> 3 external nodes in the node book (one intermittent, one of 12 minutes, one before v0.6.0). None sustained for 4 weeks.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N3</span><span class="tit">≥ 50 % external hashrate, 4 weeks</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Coinbase split per address over anyone&#x27;s node (script pending).</div>
+        <div class="hoy"><b>Today:</b> JC reached ~40 % for a day; not sustained.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">N4</span><span class="tit">Sync from scratch by ≥ 3 people</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Same pruningPointHash as the seeds, on the final version; their outputs in LOGROS.md.</div>
+        <div class="hoy"><b>Today:</b> 2 of 3 (JP on v0.5.0; JC on v0.6.6, who confirmed checkpoint #3 before publication). To be repeated on the final version.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N5</span><span class="tit">Operations tested by a third party</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Someone external brings up a seed using only OPERACIONES.md; testimony in LOGROS.md.</div>
+        <div class="hoy"><b>Today:</b> The document exists; no outsider has tested it.</div>
+      </div>
+  <h2>Economics and launch</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">E1</span><span class="tit">Mainnet genesis published ≥ 2 weeks ahead</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Hash, subsidy 0, no premine, no preloaded addresses; the block in the code byte by byte.</div>
+        <div class="hoy"><b>Today:</b> Done within the two months of notice.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">E2</span><span class="tit">Frozen parameters</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> 42,000,000 cap, 0.5 per block, halving every 42,000,000, ladder per halving, caps 2,100,000 / 210,000 / 21,000 / 2,100.</div>
+        <div class="hoy"><b>Today:</b> Defined and in the code; frozen with the genesis.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">E3</span><span class="tit">Mainnet checkpoint policy</span><span class="est">in progress</span></div>
+        <div class="como"><b>How anyone verifies it:</b> Published before launch: whether, how many, when they expire, who proposes them.</div>
+        <div class="hoy"><b>Today:</b> Position written: no checkpoints at genesis; only if the network needs them and always with expiry. Formal policy pending.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">E4</span><span class="tit">Two months of notice</span><span class="est">missing</span></div>
+        <div class="como"><b>How anyone verifies it:</b> From the green light to block 1, with a fixed UTC date and time on every channel the same day.</div>
+        <div class="hoy"><b>Today:</b> Starts the day everything above is true.</div>
+      </div>
+
+  <h2>What we will not do</h2>
+  <ul>
+    <li>Announce a date before the criteria are met.</li>
+    <li>Say “audited” while the reviewer has no name.</li>
+    <li>Give away or pay for nodes, mining or reviews. Recognition is public and verifiable: your name on the map and in the documents.</li>
+    <li>Hide a mistake. Ours are in the CHANGELOG and in MEMORIA-RUPIX.md, with date and cause.</li>
+  </ul>
+
+  <div class="foot">
+    Status as of October 28, 2026 · <a href="https://github.com/rupixnet/rupixd/blob/main/MAINNET.md">MAINNET.md</a> · <a href="https://explorer.rupix.network/mapa.html">The network, lit</a>
+    <div class="lema">Don't trust, verify. — ER and Claude</div>
+  </div>
+</div>
+</body>
+</html>

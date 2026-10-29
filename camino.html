@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camino a mainnet — Rupix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0813;--bg-card:#151022;--text:#ecebf4;--muted:#a89fbd;--violet:#b794f6;--gold:#e8c766;--green:#7dd88f;--line:#2a2138}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+  a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+  .top{margin-bottom:32px} .top a{color:var(--muted);font-size:14px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:38px;color:var(--gold);margin:8px 0 6px;line-height:1.15}
+  .sub{color:var(--muted);font-size:17px;margin-bottom:22px}
+  .note{background:var(--bg-card);border-left:3px solid var(--violet);padding:14px 18px;border-radius:8px;margin:22px 0;font-size:15px}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--violet);margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+  .resumen div{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .resumen b{display:block;font-size:2rem;font-family:'Space Grotesk',sans-serif;line-height:1}
+  .resumen span{color:var(--muted);font-size:.85rem}
+  .crit{background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .crit.hecho{border-left:4px solid var(--green)} .crit.curso{border-left:4px solid var(--gold)} .crit.falta{border-left:4px solid #6b5f85}
+  .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .id{font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:.85rem}
+  .tit{font-weight:600;flex:1}
+  .est{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .crit.hecho .est{color:var(--green)} .crit.curso .est{color:var(--gold)}
+  .como,.hoy{font-size:14.5px;margin-top:6px;color:var(--text)} .como b,.hoy b{color:var(--muted);font-weight:500}
+  .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+  .foot .lema{color:var(--violet);font-style:italic;margin:8px 0}
+  @media(max-width:600px){.resumen{grid-template-columns:1fr 1fr 1fr;gap:8px} .resumen b{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">← Volver a rupix.network</a> &nbsp;·&nbsp; <a href="/roadmap.html">English</a></div>
+  <h1>Camino a mainnet</h1>
+  <div class="sub">Mainnet no tiene fecha; tiene criterios. Esta página dice cuáles son, cómo los verifica un desconocido y en qué punto real está cada uno. Se actualiza con cada avance.</div>
+  <div class="resumen">
+    <div><b style="color:var(--green)">3</b><span>cumplidos</span></div>
+    <div><b style="color:var(--gold)">6</b><span>en curso</span></div>
+    <div><b style="color:#9a8fb8">8</b><span>faltan</span></div>
+  </div>
+  <div class="note">La regla: desde el día en que todo esté cumplido habrá <b>dos meses de aviso público</b> antes del bloque 1. Preferimos lanzar tarde y bien que pronto y comprometidos. El documento completo, con cada criterio y su forma de verificación, es <a href="https://github.com/rupixnet/rupixd/blob/main/MAINNET.md">MAINNET.md</a>.</div>
+
+  <h2>Código</h2>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">C1</span><span class="tit">Especificación completa</span><span class="est">cumplido</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Cada regla de consenso en ESPECIFICACION.md con el ataque que detiene y el test que lo prueba; la lista de huecos, vacía.</div>
+        <div class="hoy"><b>Hoy:</b> 8 de 8 huecos cerrados. El fuzzing (#6) tiene sus objetivos y corpus en el repo.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C2</span><span class="tit">Fuzzing ≥ 24 h por objetivo sin fallo</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Siete objetivos con el fuzzer nativo de Go; horas anotadas en ESPECIFICACION.md §6.</div>
+        <div class="hoy"><b>Hoy:</b> Entre 10 y 16 h por objetivo al 22-oct, 0 fallos; la noche #9 (12 h × 7) corría el 25-oct. Dos hallazgos heredados de kaspad, arreglados y reportados.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C3</span><span class="tit">CI en verde 4 semanas</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Pestaña Actions del repo, sin excepciones silenciadas, durante las 4 semanas previas a la luz verde.</div>
+        <div class="hoy"><b>Hoy:</b> Verde desde el 30-sep. El reloj se cuenta desde el último cambio de consenso y se reinicia si hay otro.</div>
+      </div>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">C4</span><span class="tit">Binarios reproducibles</span><span class="est">cumplido</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> 4 de 4 SHA256 iguales entre el CI y una compilación propia, contra un sistema declarado (Ubuntu 24.04 + Go 1.26.6 + gcc 13).</div>
+        <div class="hoy"><b>Hoy:</b> v0.6.9: 4/4 IGUAL. v0.6.7 y v0.6.8 fallaron y están marcadas «no usar»; la causa está en el CHANGELOG. Pendiente: contenedor fijado por digest.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">C5</span><span class="tit">6 semanas sin cambios de consenso</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> CHANGELOG.md sin ninguna entrada marcada «cambio de consenso» en ese periodo.</div>
+        <div class="hoy"><b>Hoy:</b> Último cambio de consenso: v0.6.2 (30-sep). Cualquier arreglo de consenso reinicia este reloj y el de C3.</div>
+      </div>
+  <h2>Revisión</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">R1</span><span class="tit">Revisor con nombre</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Una persona con identidad pública que haya leído la especificación, compilado, corrido la suite y publicado su revisión con su nombre.</div>
+        <div class="hoy"><b>Hoy:</b> El auditor actual es anónimo: su trabajo cuenta (dos rondas aplicadas), su firma no basta. Se le pidió aceptar su nombre o seudónimo firmado.</div>
+      </div>
+      <div class="crit hecho">
+        <div class="cab"><span class="ico">✅</span><span class="id">R2</span><span class="tit">Reporte privado de vulnerabilidades</span><span class="est">cumplido</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Pestaña Security del repo activa y SECURITY.md con tiempos de respuesta.</div>
+        <div class="hoy"><b>Hoy:</b> Cumplido el 7-oct-2026.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">R3</span><span class="tit">Periodo público de «rómpelo» (4 semanas)</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Invitación pública abierta a atacar la testnet, con los reportes recibidos y su respuesta publicados.</div>
+        <div class="hoy"><b>Hoy:</b> No ha empezado: arranca cuando haya seed 2 y varias luces en el mapa.</div>
+      </div>
+  <h2>Red</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N1</span><span class="tit">3 seeds independientes</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Distinto operador y distinto proveedor, en la lista de seeds del código.</div>
+        <div class="hoy"><b>Hoy:</b> 1 seed (Núremberg, Hetzner). El 2.º se pospuso el 28-oct por costo; el 3.º debe ser de otro operador, en América.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N2</span><span class="tit">≥ 10 nodos externos, ≥ 5 operadores, 4 semanas</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Conteo de pares desde los seeds, publicado cada semana en LOGROS.md.</div>
+        <div class="hoy"><b>Hoy:</b> 3 nodos externos en el libro de nodos (uno intermitente, uno de 12 minutos, uno anterior a v0.6.0). Ninguno sostenido 4 semanas.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N3</span><span class="tit">≥ 50 % del hashrate externo, 4 semanas</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Reparto de coinbase por dirección sobre el nodo de cualquiera (script pendiente).</div>
+        <div class="hoy"><b>Hoy:</b> JC llegó a ~40 % un día; no sostenido.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">N4</span><span class="tit">Sincronización desde cero por ≥ 3 personas</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Mismo pruningPointHash que los seeds, en la versión final; sus salidas en LOGROS.md.</div>
+        <div class="hoy"><b>Hoy:</b> 2 de 3 (JP en v0.5.0; JC en v0.6.6, que confirmó el checkpoint #3 antes de publicarse). Falta repetirlo en la versión final.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">N5</span><span class="tit">Operación probada por un tercero</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Alguien externo levanta un seed solo con OPERACIONES.md; testimonio en LOGROS.md.</div>
+        <div class="hoy"><b>Hoy:</b> El documento existe; nadie externo lo ha probado.</div>
+      </div>
+  <h2>Economía y lanzamiento</h2>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">E1</span><span class="tit">Génesis de mainnet publicado con ≥ 2 semanas</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Hash, subsidio 0, sin premine, sin direcciones precargadas; el bloque en el código byte por byte.</div>
+        <div class="hoy"><b>Hoy:</b> Se hace dentro de los dos meses de aviso.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">E2</span><span class="tit">Parámetros congelados</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> 42,000,000 de techo, 0.5 por bloque, halving cada 42,000,000, escalera por halving, topes 2,100,000 / 210,000 / 21,000 / 2,100.</div>
+        <div class="hoy"><b>Hoy:</b> Definidos y en el código; se congelan con el génesis.</div>
+      </div>
+      <div class="crit curso">
+        <div class="cab"><span class="ico">🟡</span><span class="id">E3</span><span class="tit">Política de checkpoints de mainnet</span><span class="est">en curso</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Publicada antes del lanzamiento: si habrá, cuántos, cuándo caducan, quién los propone.</div>
+        <div class="hoy"><b>Hoy:</b> Postura escrita: sin checkpoints en el génesis; solo si la red los necesita y siempre con caducidad. Falta la política formal.</div>
+      </div>
+      <div class="crit falta">
+        <div class="cab"><span class="ico">⬜</span><span class="id">E4</span><span class="tit">Dos meses de aviso</span><span class="est">falta</span></div>
+        <div class="como"><b>Cómo lo verifica cualquiera:</b> Desde la luz verde hasta el bloque 1, con fecha y hora UTC fijas en todos los canales el mismo día.</div>
+        <div class="hoy"><b>Hoy:</b> Empieza el día que todo lo anterior sea verdad.</div>
+      </div>
+
+  <h2>Lo que no vamos a hacer</h2>
+  <ul>
+    <li>Anunciar una fecha antes de cumplir los criterios.</li>
+    <li>Decir «auditado» mientras el revisor no tenga nombre.</li>
+    <li>Regalar o pagar por nodos, minado o reseñas. El reconocimiento es público y verificable: tu nombre en el mapa y en los documentos.</li>
+    <li>Esconder un error. Los nuestros están en el CHANGELOG y en MEMORIA-RUPIX.md, con fecha y causa.</li>
+  </ul>
+
+  <div class="foot">
+    Estado al 28 de octubre de 2026 · <a href="https://github.com/rupixnet/rupixd/blob/main/MAINNET.md">MAINNET.md</a> · <a href="https://explorer.rupix.network/mapa.html">La red encendida</a>
+    <div class="lema">No confíes, verifica. — ER y Claude</div>
+  </div>
+</div>
+</body>
+</html>
