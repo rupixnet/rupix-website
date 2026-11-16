@@ -32,6 +32,11 @@
   .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
   .foot .lema{color:var(--violet);font-style:italic;margin:8px 0}
   @media(max-width:600px){.resumen{grid-template-columns:1fr 1fr 1fr;gap:8px} .resumen b{font-size:1.5rem}}
+.reglas{border:1px solid rgba(183,148,246,.3);border-radius:14px;padding:14px 18px;margin:10px 0 22px;background:rgba(255,255,255,.03)}
+.reglas p{margin:10px 0}
+.reglas ol{margin:6px 0 10px 22px;padding:0}
+.reglas li{margin:7px 0;line-height:1.5}
+.reglas code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -45,6 +50,20 @@
     <div><b style="color:#9a8fb8">8</b><span>faltan</span></div>
   </div>
   <div class="note">La regla: desde el día en que todo esté cumplido habrá <b>dos meses de aviso público</b> antes del bloque 1. Preferimos lanzar tarde y bien que pronto y comprometidos. El documento completo, con cada criterio y su forma de verificación, es <a href="https://github.com/rupixnet/rupixd/blob/main/MAINNET.md">MAINNET.md</a>.</div>
+
+  <h2 id="reglas">Las 17 reglas, en llano</h2>
+  <div class="sub">Aprobadas el 15 de noviembre de 2026. Testnet #5 es la fase final: Rupix saldrá a mainnet cuando se cumpla todo esto, y no antes. Abajo, el detalle verificable de cada una y su estado.</div>
+  <div class="reglas">
+<p><b>Testnet #5 es la fase final. Rupix saldrá a mainnet cuando se cumpla TODO esto, y no antes.</b> No hay fecha: la pone la red cuando cumpla las reglas. Donde dice "medido en 4 semanas" no es un plazo, es la vara: para que "sostenido" no se cumpla con una foto de una tarde.</p>
+<p><b>Lo que nos toca a nosotros (ER y Claude):</b></p>
+<ol start="1"><li><b>Cada regla, escrita y probada.</b> Cada regla de consenso está en <code>ESPECIFICACION.md</code> con el ataque que detiene y el test que lo demuestra. Sin huecos abiertos.</li><li><b>La versión candidata no toca el consenso.</b> Si se cambia una sola regla de consenso, la Prueba pública vuelve a empezar desde cero. Es binario: cero cambios o se reinicia.</li><li><b>Pruebas automáticas en verde</b>, incluidas las nocturnas, durante toda la Prueba pública, sin excepciones escondidas.</li><li><b>Binarios que cualquiera puede reproducir</b>: compilas el código en el sistema declarado y obtienes, byte por byte, lo que publicamos. 4 de 4, siempre.</li><li><b>Búsqueda automática de fallos (fuzzing)</b> sobre las piezas críticas, con más de 24 horas acumuladas en cada una y los resultados publicados.</li><li><b>Operación documentada</b>: cualquiera levanta un seed siguiendo <code>OPERACIONES.md</code>, sin preguntarnos; probado por alguien externo.</li><li><b>Canal privado para reportar vulnerabilidades</b>, con tiempos de respuesta públicos (<code>SECURITY.md</code>).</li></ol>
+<p><b>Lo que tiene que pasar en la red (no lo podemos fingir):</b></p>
+<ol start="8"><li><b>Al menos 3 seeds</b> de operadores distintos, en proveedores distintos.</li><li><b>Al menos 20 nodos ajenos, de al menos 8 personas distintas</b>, en línea de forma sostenida (medido en 4 semanas seguidas, visible en el mapa). Si vamos en 12, se dice "vamos en 12" y se sigue; la cifra no se baja.</li><li><b>Más de la mitad de los bloques minados por gente que no somos nosotros</b>, sostenido (medido en 4 semanas seguidas). Mientras el fundador tenga la mayoría del hashrate, no hay mainnet.</li><li><b>Tres personas distintas sincronizan desde cero</b> la versión candidata y obtienen el mismo punto de poda que los seeds.</li><li><b>Revisión con nombre.</b> Al menos una persona con identidad pública y reputación verificable lee la especificación, compila, corre las pruebas y publica lo que opina, bueno o malo. Valen revisiones parciales: tres personas que revisen un tercio cada una cuentan como una completa. No se paga ni se regala nada por ello; el único reconocimiento es público y verificable.</li><li><b>Prueba pública</b>: invitación abierta a romper la testnet, con cada reporte recibido y su respuesta publicados (medido: al menos 4 semanas con la invitación abierta).</li></ol>
+<p><b>Lo que prometemos para el día que se cumpla todo:</b></p>
+<ol start="14"><li><b>Dos meses de aviso</b>, con fecha y hora UTC fijas, publicadas el mismo día en todos los canales, y <b>no se detiene</b>. Única excepción, escrita aquí de antemano: una vulnerabilidad que ponga fondos en riesgo; si aparece, se dice en público, se arregla, y los dos meses empiezan de nuevo. Pocos nodos, mercado o miedo no detienen nada.</li><li><b>Génesis publicado al menos dos semanas antes</b>: sin premine, sin direcciones precargadas, subsidio cero en el bloque 0. Cualquiera lo verifica.</li><li><b>Parámetros congelados y explicados</b>: 42,000,000 de techo, 0.5 por bloque, halving cada 42,000,000 de bloques, la escalera de gemas.</li><li><b>Checkpoints de mainnet, con fin escrito antes de nacer.</b> Mainnet arranca sin ningún checkpoint en el código. Durante el primer año puede haber checkpoints temporales: uno cada ~30 días de bloques (2,592,000), propuesto en público por cualquiera, y solo entra si lo confirman al menos 2 nodos ajenos; cada lista caduca a los 2 meses. Se sueltan del todo cuando pase lo primero de: el bloque 31,536,000 (un año) o tres meses seguidos con más del 80 % del hashrate fuera del fundador. Soltar es una versión sin ese código, anunciada como cualquier release. Después, nunca más, pase lo que pase.</li></ol>
+<p><b>Lo que no va a pasar:</b> no hay fecha hasta que se cumplan las 17. No se regala nada por participar. No se pide dinero ni seeds a nadie. Nadie puede congelar ni revertir fondos, ni nosotros. Si algo de esto cambia, se escribe con fecha en este archivo antes que en cualquier otro lado.</p>
+<p><i>No confíes, verifica. ER y Claude.</i></p>
+  </div>
 
   <h2>Código</h2>
       <div class="crit hecho">
@@ -68,7 +87,7 @@
         <div class="hoy"><b>Hoy:</b> v0.6.9: 4/4 IGUAL. v0.6.7 y v0.6.8 fallaron y están marcadas «no usar»; la causa está en el CHANGELOG. Pendiente: contenedor fijado por digest.</div>
       </div>
       <div class="crit curso">
-        <div class="cab"><span class="ico">🟡</span><span class="id">C5</span><span class="tit">6 semanas sin cambios de consenso</span><span class="est">en curso</span></div>
+        <div class="cab"><span class="ico">🟡</span><span class="id">C5</span><span class="tit">Cero cambios de consenso en la versión candidata (si hay uno, la Prueba pública reinicia)</span><span class="est">en curso</span></div>
         <div class="como"><b>Cómo lo verifica cualquiera:</b> CHANGELOG.md sin ninguna entrada marcada «cambio de consenso» en ese periodo.</div>
         <div class="hoy"><b>Hoy:</b> Último cambio de consenso: v0.6.2 (30-sep). Cualquier arreglo de consenso reinicia este reloj y el de C3.</div>
       </div>
@@ -95,7 +114,7 @@
         <div class="hoy"><b>Hoy:</b> 1 seed (Núremberg, Hetzner). El 2.º se pospuso el 28-oct por costo; el 3.º debe ser de otro operador, en América.</div>
       </div>
       <div class="crit falta">
-        <div class="cab"><span class="ico">⬜</span><span class="id">N2</span><span class="tit">≥ 10 nodos externos, ≥ 5 operadores, 4 semanas</span><span class="est">falta</span></div>
+        <div class="cab"><span class="ico">⬜</span><span class="id">N2</span><span class="tit">≥ 20 nodos externos, ≥ 8 personas, sostenido (medido en 4 semanas)</span><span class="est">falta</span></div>
         <div class="como"><b>Cómo lo verifica cualquiera:</b> Conteo de pares desde los seeds, publicado cada semana en LOGROS.md.</div>
         <div class="hoy"><b>Hoy:</b> 3 nodos externos en el libro de nodos (uno intermitente, uno de 12 minutos, uno anterior a v0.6.0). Ninguno sostenido 4 semanas.</div>
       </div>
@@ -128,7 +147,7 @@
       <div class="crit curso">
         <div class="cab"><span class="ico">🟡</span><span class="id">E3</span><span class="tit">Política de checkpoints de mainnet</span><span class="est">en curso</span></div>
         <div class="como"><b>Cómo lo verifica cualquiera:</b> Publicada antes del lanzamiento: si habrá, cuántos, cuándo caducan, quién los propone.</div>
-        <div class="hoy"><b>Hoy:</b> Postura escrita: sin checkpoints en el génesis; solo si la red los necesita y siempre con caducidad. Falta la política formal.</div>
+        <div class="hoy"><b>Hoy:</b> Política fijada (15-nov-2026, regla 17): mainnet arranca sin checkpoints; durante el primer año, temporales cada ~30 días de bloques, confirmados por ≥ 2 nodos ajenos, con caducidad de 2 meses; se sueltan del todo al bloque 31,536,000 o tras tres meses con > 80 % de hashrate externo; después, nunca más.</div>
       </div>
       <div class="crit falta">
         <div class="cab"><span class="ico">⬜</span><span class="id">E4</span><span class="tit">Dos meses de aviso</span><span class="est">falta</span></div>
